@@ -26,7 +26,30 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
+        // (a, e, i, o, or u)
+        char[] cs = {'a', 'e', 'i', 'o', 'u'};
+        if(sentence.indexOf(" ")>1){
+            String s1 = sentence;
+            String[] s2Strings = {}; 
+            while(s1.indexOf(" ")>1){
+
+            }
+        }
+        else{
+            if(csHas(sentence.charAt(0), cs)){//if cs contains chat at 0
+                return sentence;
+            }
+            return sentence.substring(1) + sentence.charAt(0) + "ay";
+        }
         return null;
+    }
+
+    public static boolean csHas(char c, char[] cs){
+        for(char x : cs){
+            if(x==c) return true;
+        }
+
+        return false;
     }
 
 
