@@ -1,3 +1,4 @@
+import java.util.*;
 public class Pig {
 
     /*
@@ -28,20 +29,35 @@ public class Pig {
     public static String pigLatin(String sentence) {
         // (a, e, i, o, or u)
         char[] cs = {'a', 'e', 'i', 'o', 'u'};
-        if(sentence.indexOf(" ")>1){
+        if(sentence.indexOf(" ")>1){//TO FINISH
             String s1 = sentence;
-            String[] s2Strings = {}; 
-            while(s1.indexOf(" ")>1){
-
+            List<String> s2Strings = new ArrayList<>();
+            while(s1.indexOf(" ")>=1){
+                int sn = s1.indexOf(" ");
+                s2Strings.add(s1.substring(0, sn));
+                s1 = s1.substring(sn+1);
             }
+            s2Strings.add(s1);
+            for(int i = 0; i < s2Strings.size(); i++){
+                if(!csHas(s2Strings.get(i).charAt(0), cs)){//if cs contains chat at 0
+                    s2Strings.set(i, s2Strings.get(i).substring(1) + s2Strings.get(i).charAt(0) + "ay");
+                }
+            }
+            String r = "";
+            for(String s : s2Strings){
+                if(!(r=="")){
+                    r=r+" "+s;
+                }
+                else r = s;
+            }
+            return r;
         }
-        else{
+        else{//DONE
             if(csHas(sentence.charAt(0), cs)){//if cs contains chat at 0
                 return sentence;
             }
             return sentence.substring(1) + sentence.charAt(0) + "ay";
         }
-        return null;
     }
 
     public static boolean csHas(char c, char[] cs){
