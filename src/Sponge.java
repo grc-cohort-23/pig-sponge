@@ -33,7 +33,29 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    // dummy string
+    // for (int i)
+    // dummy string += char in string
+    // return dummy
+
+    // dummy string;
+    // String[] sArr = deconstructed(sentence)
+
+    String sponge = "";
+    String[] spongeArr = sentence.split(" ");
+
+    for (int word = 0; word < spongeArr.length; word++) {
+      char[] newWord = spongeArr[word].toCharArray();
+      for (int iS = 0; iS < newWord.length; iS++) {
+        newWord[iS] = iS % 2 == 0 ? Character.toLowerCase(newWord[iS]) : Character.toUpperCase(newWord[iS]);
+        // if (iS % 2 == 0) { newWord[iS] = Character.toLowerCase(newWord[iS]); }
+        // else { newWord[iS] = Character.toUpperCase(newWord[iS]); }
+      }
+      for (char character : newWord) { sponge += character; }
+      if (word < spongeArr.length - 1) { sponge += " "; }
+    }
+    
+    return sponge;
   }
 
 
