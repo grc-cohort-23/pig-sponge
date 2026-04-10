@@ -26,26 +26,40 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
+        // deconstruct string into array
         String[] sentenceArr = sentence.split(" ");
+        // empty return string
         String pigSentence = "";
+        // null string for new words
         String pigWord;
         for (int p = 0; p < sentenceArr.length; p++) {
+
+            // if vowel
             if (sentenceArr[p].charAt(0) == 'a' ||
             sentenceArr[p].charAt(0) == 'e' ||
             sentenceArr[p].charAt(0) == 'i' ||
             sentenceArr[p].charAt(0) == 'o' ||
             sentenceArr[p].charAt(0) == 'u') {
                 // do nothing
-            } else {
+            } 
+            
+            // if not vowel
+            else {
                 pigWord = "";
-                for (int i = 1; i < sentenceArr[p].length(); i++) {
-                    pigWord += sentenceArr[p].charAt(i);
-                }
+
+                // create new word without first letter
+                for (int i = 1; i < sentenceArr[p].length(); i++) { pigWord += sentenceArr[p].charAt(i); }
+                // add first letter and "ay" to the end
                 pigWord += sentenceArr[p].charAt(0) + "ay";
+                // reassign with new word
                 sentenceArr[p] = pigWord;
             }
+
+            // does not add space at the end if it's the last word
             if (p != sentenceArr.length - 1) { sentenceArr[p] += " "; }
         }
+
+        // rebuild string for return
         for (String word : sentenceArr) { pigSentence += word; }
         return pigSentence;
     }
