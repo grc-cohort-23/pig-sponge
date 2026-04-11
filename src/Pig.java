@@ -1,3 +1,4 @@
+import java.util.*;
 public class Pig {
 
     /*
@@ -26,7 +27,21 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        String result = "";
+        List<Character> vowels = new ArrayList<>();
+        String[] words = sentence.split(" ");
+        vowels.add('a'); vowels.add('e'); vowels.add('i'); vowels.add('o'); vowels.add('u');
+        for(String word : words){
+            if(!vowels.contains(word.charAt(0))){
+                char temp = word.charAt(0);
+                word+= temp + "ay";
+                word = word.substring(1);
+                result += word + " ";
+            }
+            else result+= word + " ";
+        }
+
+        return result.trim();
     }
 
 
