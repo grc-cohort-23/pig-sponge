@@ -78,6 +78,7 @@ public class Sponge {
         //Add a space at the end of each word (simplest fix I could think for appending a space)
         sponge += " ";
     }
+    //Removes the final space added to the last iteration
     return sponge.trim();
   }
 
