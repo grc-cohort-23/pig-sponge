@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.*;
+
 public class Sponge {
 
   /*
@@ -33,7 +36,34 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    char[] theString = sentence.toCharArray();
+    List<Character> theFinal = new ArrayList<>();
+    int counter = 0;
+    for(char x : theString){
+      Character y = x;
+      if(x == ' '){
+        counter = -1;
+        theFinal.add(y);
+      }
+      else{
+        if(counter % 2 == 0){
+          //to lovercase
+
+          theFinal.add(Character.toLowerCase(y));
+        }
+        else{
+          //to uppercase
+          theFinal.add(Character.toUpperCase(y));
+        }
+      }
+      counter++;
+    }
+    String r = "";
+    for(char x : theFinal){
+      r = r + x;
+    }
+
+    return r;
   }
 
 
