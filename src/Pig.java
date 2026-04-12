@@ -64,7 +64,6 @@ public class Pig {
         for(char x : cs){
             if(x==c) return true;
         }
-
         return false;
     }
 
