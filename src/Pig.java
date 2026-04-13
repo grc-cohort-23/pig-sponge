@@ -24,10 +24,24 @@ public class Pig {
         assertEqual(5, pigLatin("e"), "e");
     }
 
+        // String[] words = sentence.split("");
+        // 
+        // String answer ="";
+        // if (word.charat(0) == "a" ||  if (word.charat(0) == "e" ||  if (word.charat(0) == "i" ||  if (word.charat(0) == "o" ||  if (word.charat(0) == "u";
+        // answer += word.substring(1) + word.charAt(0) + "ay";
+
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
-    }
+        String[] words = sentence.split(" ");
+        String answer ="";
+        for (String word : words) {
+            if (word.charAt(0) == 'a' || word.charAt(0) == 'e' ||  word.charAt(0) == 'i' || word.charAt(0) == 'o' || word.charAt(0) == 'u') {
+                answer += word + " ";
+            } else {
+                 answer += word.substring(1) + word.charAt(0) + "ay ";
+            }       
+    } return answer.trim();
+}
 
 
 

@@ -33,8 +33,27 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+// split the sentence into array of words using .split() method
+String[] words = sentence.split(" ");
+String answer = "";
+// for each word in the string array words - convert the word to a char array chars using .toCharArray() method
+for (String word : words) {
+  char[] chars = word.toCharArray();
+  // loop through each char in the char array chars using for loop and check if it even or odd using % 2 - > lower/upper case
+  for (int i = 0; i < chars.length; i++) {
+    // lowercase for even index
+    if (i % 2 == 0) {
+      answer += Character.toLowerCase(chars[i]);
+    } else {
+      // uppercase for odd index
+      answer += Character.toUpperCase(chars[i]);
+    }
   }
+  // add a space after each word
+  answer += " ";
+}
+return answer.trim();
+}
 
 
   // Method to help with testing, you do not need to read this.
