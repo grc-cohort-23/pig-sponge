@@ -26,15 +26,56 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        String pig = "";
+
+        if (!sentence.contains(" ") && vowelCheck(sentence) == true) {
+           return sentence;
+        }
+
+        // String Array
+        String[] words = sentence.split(" ");
+
+        // For loop through each word
+        for (String word : words) {
+            String firstLetter = word.substring(0, 1);
+            String restOfString = word.substring(1, word.length());
+
+            if (vowelCheck(word) == false) {
+                pig += restOfString;
+                pig += firstLetter;
+                pig += "ay";
+            } else {
+                pig += word;
+            }
+
+            pig += " ";
+        }
+        // Startswith vowel or not
+
+        return pig.trim();
     }
 
+    public static boolean vowelCheck(String sentence) {
+        boolean containsVowel = false;
 
+        if (sentence.startsWith("a")) {
+            containsVowel = true;
+        }
+        if (sentence.startsWith("e")) {
+            containsVowel = true;
+        }
+        if (sentence.startsWith("i")) {
+            containsVowel = true;
+        }
+        if (sentence.startsWith("o")) {
+            containsVowel = true;
+        }
+        if (sentence.startsWith("u")) {
+            containsVowel = true;
+        }
 
-
-
-
-
+        return containsVowel;
+    }
 
 
     // Method to help with testing, you do not need to read this.
