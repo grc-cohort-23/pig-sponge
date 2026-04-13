@@ -33,8 +33,35 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    boolean upper = false;
+    StringBuilder result = new StringBuilder();
+    for (char c : sentence.toCharArray()) {
+      if (c == ' ') {
+        result.append(c);
+        upper = false;
+      } else {
+        if (upper) {
+          result.append(Character.toUpperCase(c));
+        }
+        else {
+          result.append(Character.toLowerCase(c));
+        }
+        upper = !upper;
+      }
+    }
+    return result.toString();
   }
+  //     set upper = false; //tracks whether the next letter should be lower or upper
+  //   for each letter in c sentence
+  //   if c is a space:
+  //   append the c 
+  //   set the upper = false
+  //   else
+  //     if upper is true:
+  //   append the uppercase to lowercase
+  //   )
+  // }
+
 
 
   // Method to help with testing, you do not need to read this.
