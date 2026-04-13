@@ -26,7 +26,24 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        String[] words = sentence.split(" ");
+        String vowels = "aeiou";
+        String result = "";
+
+        for (int i = 0; i < words.length; i++) {
+            String word = words[i];
+            if (vowels.indexOf(word.charAt(0)) != -1) {
+                result += word;
+            } else {
+
+                // left off here when i didnt know what to do after above lines of 
+                result += word.substring(1) + word.charAt(0) + "ay"; 
+            }
+            if (i < words.length - 1) {
+                result += " "; 
+            }
+        }
+        return result;
     }
 
 
