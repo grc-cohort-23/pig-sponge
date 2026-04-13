@@ -33,7 +33,34 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    
+    // For each word in sentence
+    // turn it lowercase
+    // For charAt(i) in word
+    // (i+1)%2 == 0
+    // Add character to a new string the sponged word
+    // Attach all the words with spaces in between
+
+    // spongebob
+
+    String newSentence = "";
+    // For each word
+    for (String word : sentence.split(" ")) {
+      String newWord = "";
+      word = word.toLowerCase();
+      // For each character
+      for (int i=0; i < word.length(); i++) {
+        String c = "" + word.charAt(i);
+        if ((i+1) % 2 == 0) {
+          c = c.toUpperCase();
+        }
+        newWord += c;
+      }
+      newSentence += newWord + " ";
+    }
+
+    newSentence = newSentence.strip();
+    return newSentence;
   }
 
 
