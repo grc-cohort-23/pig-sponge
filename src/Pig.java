@@ -26,15 +26,28 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        String[] pig = sentence.split(" ");
+        StringBuilder latinSentence = new StringBuilder();
+        for (int i = 0; i < pig.length; i++) {
+            char firstChar = pig[i].charAt(0);
+            if (firstChar == 'a' || firstChar == 'e' || firstChar == 'i' || 
+                firstChar == 'o' || firstChar == 'u') {
+                    latinSentence.append(pig[i]);
+                } else {
+                    String latin = pig[i];
+                    latin += firstChar + "ay";
+                    latin = latin.substring(1);
+                    latinSentence.append(latin);
+                }
+
+                if (i < pig.length - 1) {
+                    latinSentence.append(" ");
+                }
+                }
+
+
+        return latinSentence.toString();
     }
-
-
-
-
-
-
-
 
 
     // Method to help with testing, you do not need to read this.
