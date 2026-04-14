@@ -26,7 +26,35 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        //Split sentence into single words
+        // Array to contain words of sentence 
+        String finalWords = "";
+        String[] words = sentence.split(" ");
+        
+
+        //For each loop runs through words in sentence and covnerts them to Latin
+        for(String word : words){
+            // Check if word starts with constant 
+            if(word.charAt(0 ) == 'a' || word.charAt(0 ) == 'e' || word.charAt(0 ) == 'i' || word.charAt(0 ) == 'o' || word.charAt(0 ) == 'u'){
+                return word;
+            }
+
+            char first = word.charAt(0);
+
+            word = word.substring(1);
+
+            word = word + first;
+
+            return word += "ay";
+        
+
+                // Get first letter 
+                //Remove it 
+                //Move the letter to the end
+
+                //Add ay to the end
+        }
+        return finalWords;
     }
 
 
