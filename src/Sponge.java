@@ -33,7 +33,27 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    StringBuilder spongebob = new StringBuilder();
+    boolean uppercase = false;
+    for (int i = 0; i < sentence.length(); i++) {
+      char letter = sentence.charAt(i);
+
+      if (Character.isLetter(letter)) {
+        if (uppercase) {
+          spongebob.append(Character.toUpperCase(letter));
+          uppercase = false;
+          
+        } else {
+          spongebob.append(Character.toLowerCase(letter));
+          uppercase = true;
+        }
+
+      } else {
+        spongebob.append(letter);
+        uppercase = false;
+      }
+    }
+    return spongebob.toString();
   }
 
 
