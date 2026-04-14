@@ -15,6 +15,9 @@ public class Pig {
     * pigLatin("y")  should return "yay"
     * pigLatin("e")   should return "e"
     */
+
+
+    
     public static void main(String[] args) {
         // Test cases
         assertEqual(1, pigLatin("something"), "omethingsay");
@@ -26,7 +29,60 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+            /*
+            *make an array of words out of the string of sentence
+            *result +=
+            *for each word in words
+            *char[] for each word
+            *check if that character is a vowel
+            *helper method isVowel
+            *
+            */
+        String[] words = sentence.split(" ");
+
+        String result = "";
+
+        for (String word : words) {
+
+            boolean notVowel = false;
+            char old = word.charAt(0);
+
+            for(int i = 0; i < word.length(); i++) {
+                char[] charArray = word.toCharArray();
+                // char[] newString;
+
+                if (isVowel(word.charAt(0))) {
+                    //if (isVowel)() , if charArray[i], isvowel
+                    result += charArray[i];
+                } else {
+
+                    if (i != 0) {
+                        result += charArray[i];
+                    }
+                    notVowel = true;
+                }
+
+                if (i == (word.length() - 1)) {
+                    if(notVowel) {
+                        result+=old;
+                        result+="ay";
+                    }
+                }
+        }
+      
+        result += " ";
+        }
+        return result.trim();
+    }
+
+    public static boolean isVowel(char letter) {
+        //if character is a vowel (a, e, i, o, u)
+        if (letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o'|| letter == 'u') {
+            return true;
+        }
+
+
+        return false;
     }
 
 
