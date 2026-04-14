@@ -33,9 +33,27 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
-  }
+String [] words = sentence.split(" ");
+String result = "";
 
+for (int i = 0; i < words.length; i++) {
+   String word = words[i];
+    int count = 0;
+    for (char letter : word.toCharArray()) {
+    if (count % 2 == 0) {
+      result += Character.toLowerCase(letter);
+    } else {
+      result += Character.toUpperCase(letter);
+    }
+    count++;
+      }
+      result += " ";
+    }
+    result = result.substring(0, result.length() - 1);
+
+    return result;
+
+}
 
   // Method to help with testing, you do not need to read this.
   public static void assertEqual(int testNumber, String actual, String expected) {
